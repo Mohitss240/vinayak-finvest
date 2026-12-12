@@ -1643,3 +1643,20 @@ body { background:var(--bg); font-family:system-ui,-apple-system,"Segoe UI",sans
 .plan-foot { display:flex; align-items:center; gap:.5rem; margin-top:.85rem; color:#73837b; font-size:.72rem; }
 .plan-foot .plan-dot { width:7px; height:7px; box-shadow:none; }
 @media(max-width:700px) { .plan-card { width:min(100%,410px); } .goal-choice { font-size:.76rem; padding:.58rem .32rem; } }
+
+/* Crop the supplied full logo to its symbol for the compact header. */
+.brand .brand-mark {
+  display: block;
+  position: relative;
+  flex: 0 0 50px;
+  width: 50px;
+  height: 35px;
+  overflow: hidden;
+}
+.brand .brand-mark img {
+  position: relative;
+  top: -2px;
+  left: -20px;
+  width: 88px;
+  max-width: none;
+}
