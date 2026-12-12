@@ -1660,3 +1660,62 @@ body { background:var(--bg); font-family:system-ui,-apple-system,"Segoe UI",sans
   width: 88px;
   max-width: none;
 }
+
+/* A logo-inspired 3D motion scene for the home page roadmap. */
+.hero-visual { perspective: 1100px; transform-style: preserve-3d; }
+.growth-scene { position: absolute; z-index: 1; inset: 0; perspective: 900px; transform-style: preserve-3d; pointer-events: none; }
+.brand-flight { position: absolute; inset: -9% -7%; width: 114%; height: 118%; overflow: visible; opacity: .74; transform: translateZ(-38px) rotateY(-9deg); animation: flight-hover 9s ease-in-out infinite; }
+.brand-orbit { fill: none; stroke: rgba(202,231,207,.48); stroke-width: 1.5; stroke-dasharray: 3 9; transform-box: fill-box; transform-origin: center; animation: orbit-turn 26s linear infinite; }
+.brand-orbit.orbit-inner { stroke: rgba(229,197,109,.42); stroke-dasharray: 2 7; animation-direction: reverse; animation-duration: 20s; }
+.brand-v { fill: none; stroke: rgba(160,207,177,.55); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 10px rgba(102,177,132,.3)); animation: mark-pulse 6s ease-in-out infinite; }
+.brand-sweep-glow { fill: none; stroke: rgba(229,197,109,.22); stroke-width: 18; stroke-linecap: round; filter: blur(5px); }
+.brand-sweep { fill: none; stroke: #e5c56d; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 560; stroke-dashoffset: 560; filter: drop-shadow(0 0 8px rgba(229,197,109,.7)); animation: sweep-draw 5.5s cubic-bezier(.62,0,.35,1) infinite; }
+.brand-arrowhead { fill: #efd17d; filter: drop-shadow(0 0 8px rgba(229,197,109,.65)); transform-box: fill-box; transform-origin: center; animation: arrow-pulse 2.8s ease-in-out infinite; }
+.brand-orbit-node { fill: #f0d27a; stroke: rgba(255,255,255,.9); stroke-width: 3; filter: drop-shadow(0 0 8px rgba(229,197,109,.8)); transform-box: fill-box; transform-origin: center; animation: node-orbit 4s ease-in-out infinite; }
+.brand-orbit-node.node-two { fill: #91c7a1; animation-delay: -2s; }
+.plan-card { background: rgba(255,255,255,.92); backdrop-filter: blur(12px); }
+.hero-visual::before,
+.hero-visual::after {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 50%;
+  color: #fff6d8;
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: linear-gradient(145deg,#e1bd62,#b4872e);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.5), 0 14px 30px rgba(0,0,0,.24);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.hero-visual::before { content: "₹"; top: 10%; right: 2%; animation: coin-drift 5.5s ease-in-out infinite; }
+.hero-visual::after { content: "↗"; bottom: 7%; left: 1%; animation: coin-drift 6.5s ease-in-out -2s infinite reverse; }
+.plan-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: roadmap-float 7s ease-in-out infinite;
+}
+@keyframes roadmap-float {
+  0%,100% { transform: translate3d(0,0,0) rotateX(0deg) rotateY(-2deg) rotateZ(.5deg); }
+  50% { transform: translate3d(0,-9px,22px) rotateX(2deg) rotateY(2deg) rotateZ(-.5deg); }
+}
+@keyframes coin-drift {
+  0%,100% { transform: translate3d(0,0,12px) rotateY(0deg) rotateZ(-5deg); }
+  50% { transform: translate3d(0,-13px,32px) rotateY(180deg) rotateZ(7deg); }
+}
+@keyframes flight-hover { 0%,100% { transform:translate3d(0,0,-38px) rotateY(-9deg) rotateZ(-1deg); } 50% { transform:translate3d(0,-8px,-8px) rotateY(8deg) rotateZ(1deg); } }
+@keyframes orbit-turn { to { transform:rotate(360deg); } }
+@keyframes mark-pulse { 0%,100% { opacity:.46; } 50% { opacity:.9; } }
+@keyframes sweep-draw { 0% { stroke-dashoffset:560; opacity:.25; } 18%,78% { stroke-dashoffset:0; opacity:1; } 100% { stroke-dashoffset:-560; opacity:.2; } }
+@keyframes arrow-pulse { 0%,100% { transform:scale(.92) rotate(-5deg); } 50% { transform:scale(1.12) rotate(4deg); } }
+@keyframes node-orbit { 0%,100% { transform:scale(.75); opacity:.65; } 50% { transform:scale(1.4); opacity:1; } }
+@media (max-width:700px) {
+  .hero-visual::before,.hero-visual::after { width:44px; height:44px; }
+  .hero-visual::before { right:0; }
+  .hero-visual::after { left:0; }
+}
